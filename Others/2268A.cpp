@@ -22,16 +22,26 @@ void solve() {
 
     vi v(n); for(auto &w : v) cin>>w;
     vb used(n);
-    int p1=k-1,p2=n-k;
-
-    for(i=0;i<n;i++){
-        
+    int l=k-1,r=n-k;
+    
+    int resp=0;
+    while(r>=0&&l<=n-1){
+        if(v[l]>v[r]){
+            resp+=v[l];
+            used[l]=true;
+            if(l>=r) r--;
+            l++;
+        }
+        else{
+            resp+=v[r];
+            used[r]=true;
+            if(l>=r) l++;
+            r--;
+        }
+        while(r>=0&&used[r]) r--;
+        while(l<=n-1&&used[l]) l++;
     }
-    
-
-
-    
-
+    cout<<resp<<endl;
 }
 
 signed main() {

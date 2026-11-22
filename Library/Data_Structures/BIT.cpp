@@ -1,4 +1,3 @@
-// NAO TESTADO E CONHECIMENTO 0 
 struct BIT {
     int n;
     vi tree;
@@ -8,16 +7,12 @@ struct BIT {
     }
 
     void add(int i, int val) {
-        for (; i <= n; i += i & -i) {
-            tree[i] += val;
-        }
+        for (; i <= n; i += i & -i) tree[i] += val;
     }
 
     int query(int i) {
         int sum = 0;
-        for (; i > 0; i -= i & -i) {
-            sum += tree[i];
-        }
+        for (; i > 0; i -= i & -i) sum += tree[i];
         return sum;
     }
 
